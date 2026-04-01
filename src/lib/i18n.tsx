@@ -244,7 +244,7 @@ const STORAGE_KEY = "capital-quest-language";
 const I18nContext = createContext<I18nContextType | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
+  const [language, setLanguageState] = useState<Language>("no");
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY) as Language | null;
