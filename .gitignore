@@ -37,6 +37,7 @@ next-env.d.ts
 
 # test artifacts
 .test-tmp/
+.tmp/
 
 # editor/system
 .claude/
