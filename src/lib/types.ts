@@ -17,6 +17,7 @@ export interface GameSettings {
   mode: GameMode;
   region: Region | "World";
   count: number | "all";
+  retryCodes?: string[];
 }
 
 export interface Question {
