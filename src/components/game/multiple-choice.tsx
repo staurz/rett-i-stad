@@ -66,7 +66,7 @@ export function MultipleChoice({
               onClick={() => handleSelect(option.capital)}
               disabled={answered}
               className={cn(
-                "rounded-lg border p-3 text-left transition-colors text-sm font-medium",
+                "rounded-lg border p-3 text-left transition-colors text-sm font-medium cursor-pointer",
                 !answered && "hover:border-primary/50 hover:bg-primary/5",
                 answered && isCorrect && "border-green-500 bg-green-50 text-green-800",
                 answered && isSelected && !isCorrect && "border-red-500 bg-red-50 text-red-800",

@@ -70,7 +70,7 @@ export function FlagQuiz({
               onClick={() => handleSelect(option.code)}
               disabled={answered}
               className={cn(
-                "rounded-lg border p-3 text-left transition-colors text-sm font-medium flex items-center gap-3",
+                "rounded-lg border p-3 text-left transition-colors text-sm font-medium flex items-center gap-3 cursor-pointer",
                 !answered && "hover:border-primary/50 hover:bg-primary/5",
                 answered && isCorrect && "border-green-500 bg-green-50 text-green-800",
                 answered && isSelected && !isCorrect && "border-red-500 bg-red-50 text-red-800",

@@ -52,7 +52,7 @@ export default function PlaySetupPage() {
               key={m.value}
               onClick={() => setMode(m.value)}
               className={cn(
-                "flex flex-col items-center gap-1.5 rounded-lg border p-3 text-center transition-colors",
+                "flex flex-col items-center gap-1.5 rounded-lg border p-3 text-center transition-colors cursor-pointer",
                 mode === m.value
                   ? "border-primary bg-primary/10 text-primary"
                   : "border-border hover:border-primary/50"
