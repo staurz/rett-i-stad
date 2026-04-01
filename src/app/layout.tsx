@@ -8,7 +8,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Capital Quest",
+  title: "Rett i stad",
   description: "Learn world capitals with a fun quiz game",
 };
 

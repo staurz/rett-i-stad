@@ -13,7 +13,7 @@ interface I18nContextType {
 const translations: Record<Language, Record<string, string>> = {
   en: {
     // App
-    "app.title": "Capital Quest",
+    "app.title": "Rett i stad",
     "app.description": "Master every capital in the world. Choose your mode, pick a region, and start learning.",
     "app.madeFor": "Made for Ida",
 
@@ -109,7 +109,7 @@ const translations: Record<Language, Record<string, string>> = {
   },
   no: {
     // App
-    "app.title": "Capital Quest",
+    "app.title": "Rett i stad",
     "app.description": "Lær alle hovedstedene i verden. Velg modus, velg en region, og begynn å lære.",
     "app.madeFor": "Laget for Ida",
 

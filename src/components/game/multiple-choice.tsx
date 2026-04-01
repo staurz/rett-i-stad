@@ -95,7 +95,7 @@ export function MultipleChoice({
       />
 
       {answered && (
-        <Button onClick={handleNext} className="w-full">
+        <Button onClick={handleNext} className="w-full" autoFocus>
           {t("game.next")}
         </Button>
       )}
