@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Be_Vietnam_Pro } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { I18nProvider } from "@/lib/i18n";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const headline = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-headline",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const body = Be_Vietnam_Pro({
+  subsets: ["latin"],
+  variable: "--font-body",
+  weight: ["400", "500", "600", "700"],
+});
 
 export const metadata: Metadata = {
   title: "Rett i stad",
@@ -19,10 +29,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} flex min-h-svh flex-col`}>
+      <body className={`${headline.variable} ${body.variable} flex min-h-svh flex-col map-texture`}>
         <I18nProvider>
           <Header />
-          <main className="container mx-auto flex-1 px-4 py-6">
+          <main className="flex-1">
             {children}
           </main>
           <Footer />

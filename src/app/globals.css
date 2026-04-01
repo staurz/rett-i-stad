@@ -4,39 +4,52 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: oklch(1 0 0);
-  --color-foreground: oklch(0.145 0 0);
-  --color-card: oklch(1 0 0);
-  --color-card-foreground: oklch(0.145 0 0);
-  --color-popover: oklch(1 0 0);
-  --color-popover-foreground: oklch(0.145 0 0);
-  --color-primary: oklch(0.65 0.2 350);          /* Pink */
-  --color-primary-foreground: oklch(0.98 0.01 350);
-  --color-secondary: oklch(0.97 0.01 350);
-  --color-secondary-foreground: oklch(0.205 0 0);
-  --color-muted: oklch(0.97 0.01 350);
-  --color-muted-foreground: oklch(0.556 0 0);
-  --color-accent: oklch(0.93 0.04 350);
-  --color-accent-foreground: oklch(0.205 0 0);
-  --color-destructive: oklch(0.577 0.245 27.325);
-  --color-destructive-foreground: oklch(0.577 0.245 27.325);
-  --color-border: oklch(0.922 0.01 350);
-  --color-input: oklch(0.922 0.01 350);
-  --color-ring: oklch(0.65 0.2 350);             /* Pink ring */
-  --color-chart-1: oklch(0.65 0.2 350);
-  --color-chart-2: oklch(0.6 0.18 340);
-  --color-chart-3: oklch(0.55 0.16 330);
-  --color-chart-4: oklch(0.7 0.15 10);
-  --color-chart-5: oklch(0.75 0.12 20);
-  --color-sidebar-background: oklch(0.985 0 0);
-  --color-sidebar-foreground: oklch(0.145 0 0);
-  --color-sidebar-primary: oklch(0.65 0.2 350);
-  --color-sidebar-primary-foreground: oklch(0.98 0.01 350);
-  --color-sidebar-accent: oklch(0.93 0.04 350);
-  --color-sidebar-accent-foreground: oklch(0.205 0 0);
-  --color-sidebar-border: oklch(0.922 0.01 350);
-  --color-sidebar-ring: oklch(0.65 0.2 350);
+  /* Nature green palette inspired by the reference design */
+  --color-background: #eaffea;
+  --color-foreground: #0e3a20;
+  --color-card: #ffffff;
+  --color-card-foreground: #0e3a20;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0e3a20;
+  --color-primary: #1c6d25;
+  --color-primary-foreground: #eaffe2;
+  --color-secondary: #00639f;
+  --color-secondary-foreground: #f7f9ff;
+  --color-muted: #d2f7d8;
+  --color-muted-foreground: #3e684a;
+  --color-accent: #c8f3cf;
+  --color-accent-foreground: #0e3a20;
+  --color-destructive: #aa371c;
+  --color-destructive-foreground: #fff7f6;
+  --color-border: #8fbd99;
+  --color-input: #beeec7;
+  --color-ring: #1c6d25;
+  --color-chart-1: #1c6d25;
+  --color-chart-2: #00639f;
+  --color-chart-3: #904e00;
+  --color-chart-4: #9df197;
+  --color-chart-5: #ffa44f;
+
+  --color-surface: #eaffea;
+  --color-surface-container: #d2f7d8;
+  --color-surface-container-high: #c8f3cf;
+  --color-surface-container-low: #dcfce0;
+  --color-surface-bright: #eaffea;
+  --color-on-surface-variant: #3e684a;
+  --color-outline: #598464;
+  --color-outline-variant: #8fbd99;
+  --color-tertiary: #904e00;
+  --color-tertiary-container: #ffa44f;
+  --color-on-tertiary-container: #552c00;
+  --color-secondary-container: #cfe5ff;
+  --color-on-secondary-container: #00558a;
+  --color-primary-dim: #096119;
+  --color-primary-container: #9df197;
+
   --radius: 0.625rem;
+
+  --font-headline: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
 @layer base {
@@ -45,9 +58,40 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
   }
+}
+
+/* Subtle map texture background */
+.map-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm20 20l10-10M10 30l10-10m0 0l10 10m-20-20l10 10' stroke='%233e684a' stroke-width='0.5' fill='none' fill-rule='evenodd' stroke-opacity='0.04'/%3E%3C/svg%3E");
 }
 
 .correct-pin-icon {
   filter: hue-rotate(120deg);
+}
+
+/* Entrance animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
 }
