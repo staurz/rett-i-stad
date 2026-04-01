@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { scoreFlagQuiz } from "@/lib/scoring";
+import { useI18n } from "@/lib/i18n";
+import { getLocalizedCountryName } from "@/lib/country-names";
 import { RevealButton } from "./reveal-button";
 import { ScoreDisplay } from "./score-display";
 import type { Question } from "@/lib/types";
@@ -21,6 +23,7 @@ export function FlagQuiz({
   totalQuestions,
   onAnswer,
 }: FlagQuizProps) {
+  const { t, language } = useI18n();
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -49,20 +52,21 @@ export function FlagQuiz({
     <div className="flex flex-col gap-4">
       <div className="text-center space-y-2">
         <p className="text-sm text-muted-foreground">
-          Question {questionNumber} of {totalQuestions}
+          {t("game.question")} {questionNumber} {t("game.of")} {totalQuestions}
         </p>
         <span
           className={`fi fi-${question.country.code.toLowerCase()} text-7xl rounded shadow-sm`}
           role="img"
           aria-label="Mystery flag"
         />
-        <p className="text-muted-foreground">Which country does this flag belong to?</p>
+        <p className="text-muted-foreground">{t("game.whichCountry")}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-2">
         {question.options!.map((option) => {
           const isCorrect = option.code === correctCode;
           const isSelected = option.code === selected;
+          const displayName = getLocalizedCountryName(option, language);
 
           return (
             <button
@@ -78,7 +82,7 @@ export function FlagQuiz({
               )}
             >
               <span className={`fi fi-${option.code.toLowerCase()} text-xl rounded`} />
-              {option.name}
+              {displayName}
             </button>
           );
         })}
@@ -91,11 +95,12 @@ export function FlagQuiz({
         show={answered}
         correctAnswer={question.country.name}
         wasCorrect={score === 1000}
+        localizedAnswer={getLocalizedCountryName(question.country, language)}
       />
 
       {answered && (
         <Button onClick={handleNext} className="w-full">
-          Next
+          {t("game.next")}
         </Button>
       )}
     </div>

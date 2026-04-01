@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { haversineDistance } from "@/lib/distance";
 import { scoreMapPin } from "@/lib/scoring";
+import { useI18n } from "@/lib/i18n";
+import { getLocalizedCapitalName } from "@/lib/country-names";
 import { QuestionHeader } from "./question-header";
 import { RevealButton } from "./reveal-button";
 import { ScoreDisplay } from "./score-display";
@@ -29,6 +31,7 @@ export function MapPin({
   totalQuestions,
   onAnswer,
 }: MapPinProps) {
+  const { t, language } = useI18n();
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null);
   const [score, setScore] = useState<number | null>(null);
   const [distance, setDistance] = useState<number | null>(null);
@@ -82,12 +85,12 @@ export function MapPin({
 
       {!answered && pin && (
         <Button onClick={handleConfirm} className="w-full">
-          Confirm Pin
+          {t("game.confirmPin")}
         </Button>
       )}
 
       {!answered && !pin && (
-        <p className="text-center text-sm text-muted-foreground">Tap the map to place your pin</p>
+        <p className="text-center text-sm text-muted-foreground">{t("game.tapMap")}</p>
       )}
 
       {!answered && <RevealButton onReveal={handleReveal} />}
@@ -98,11 +101,12 @@ export function MapPin({
         correctAnswer={question.country.capital}
         wasCorrect={(score ?? 0) >= 500}
         distanceKm={distance ?? undefined}
+        localizedAnswer={getLocalizedCapitalName(question.country, language)}
       />
 
       {answered && (
         <Button onClick={handleNext} className="w-full">
-          Next
+          {t("game.next")}
         </Button>
       )}
     </div>

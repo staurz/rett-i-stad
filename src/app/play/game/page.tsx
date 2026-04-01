@@ -9,10 +9,12 @@ import { FreeTextInput } from "@/components/game/free-text-input";
 import { MapPin } from "@/components/game/map-pin";
 import { FlagQuiz } from "@/components/game/flag-quiz";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n";
 
 function GameContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { t } = useI18n();
   const settings = parseSettingsFromParams(searchParams);
   const game = useGameEngine(settings);
 
@@ -20,7 +22,7 @@ function GameContent() {
     router.push("/results");
     return (
       <div className="flex items-center justify-center py-20">
-        <p className="text-muted-foreground">Loading results...</p>
+        <p className="text-muted-foreground">{t("game.loadingResults")}</p>
       </div>
     );
   }
@@ -28,8 +30,8 @@ function GameContent() {
   if (!game.currentQuestion) {
     return (
       <div className="text-center py-20 space-y-4">
-        <p>No questions available for this selection.</p>
-        <Button onClick={() => router.push("/play")}>Back to Setup</Button>
+        <p>{t("game.noQuestions")}</p>
+        <Button onClick={() => router.push("/play")}>{t("game.backToSetup")}</Button>
       </div>
     );
   }

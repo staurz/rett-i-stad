@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { scoreMultipleChoice } from "@/lib/scoring";
+import { useI18n } from "@/lib/i18n";
+import { getLocalizedCapitalName } from "@/lib/country-names";
 import { QuestionHeader } from "./question-header";
 import { RevealButton } from "./reveal-button";
 import { ScoreDisplay } from "./score-display";
@@ -22,15 +24,17 @@ export function MultipleChoice({
   totalQuestions,
   onAnswer,
 }: MultipleChoiceProps) {
+  const { t, language } = useI18n();
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
 
   const answered = score !== null;
-  const correctCapital = question.country.capital;
+  const correctCapital = question.country.capital; // always English for scoring
 
   function handleSelect(capital: string) {
     if (answered) return;
+    // capital here is always the English capital (option.capital), so scoring stays pure
     const pts = scoreMultipleChoice(correctCapital, capital);
     setSelected(capital);
     setScore(pts);
@@ -59,6 +63,7 @@ export function MultipleChoice({
         {question.options!.map((option) => {
           const isCorrect = option.capital === correctCapital;
           const isSelected = option.capital === selected;
+          const displayCapital = getLocalizedCapitalName(option, language);
 
           return (
             <button
@@ -73,7 +78,7 @@ export function MultipleChoice({
                 answered && !isCorrect && !isSelected && "opacity-50"
               )}
             >
-              {option.capital}
+              {displayCapital}
             </button>
           );
         })}
@@ -86,11 +91,12 @@ export function MultipleChoice({
         show={answered}
         correctAnswer={correctCapital}
         wasCorrect={score === 1000}
+        localizedAnswer={getLocalizedCapitalName(question.country, language)}
       />
 
       {answered && (
         <Button onClick={handleNext} className="w-full">
-          Next
+          {t("game.next")}
         </Button>
       )}
     </div>
